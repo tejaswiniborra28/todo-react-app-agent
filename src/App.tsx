@@ -61,8 +61,8 @@ const TaskContainer = () => {
       {/* Delete Confirmation Dialog (Placeholder) */}
       {deleteTaskId && (
         <div className="modal-overlay">
-          <div className="modal" role="alertdialog">
-            <h2>Delete Task?</h2>
+          <div className="modal" role="alertdialog" aria-labelledby="delete-modal-heading">
+            <h2 id="delete-modal-heading">Delete Task?</h2>
             <p>Are you sure you want to delete this task? This action cannot be undone.</p>
             <div className="modal-actions">
               <button onClick={() => setDeleteTaskId(null)} className="btn-secondary">
@@ -77,29 +77,30 @@ const TaskContainer = () => {
       )}
 
       {/* Edit Form Modal */}
-      {editingTaskId && (
-        <div className="modal-overlay">
-          <div className="modal">
-            <div className="modal-header">
-              <h2>Edit Task</h2>
-              <button
-                className="modal-close"
-                onClick={() => setEditingTaskId(null)}
-                aria-label="Close dialog"
-              >
-                ×
-              </button>
-            </div>
-            {tasks.find((task) => task.id === editingTaskId) && (
+      {editingTaskId && (() => {
+        const editingTask = tasks.find((task) => task.id === editingTaskId);
+        return editingTask ? (
+          <div className="modal-overlay">
+            <div className="modal">
+              <div className="modal-header">
+                <h2>Edit Task</h2>
+                <button
+                  className="modal-close"
+                  onClick={() => setEditingTaskId(null)}
+                  aria-label="Close dialog"
+                >
+                  ×
+                </button>
+              </div>
               <EditTaskForm
-                task={tasks.find((task) => task.id === editingTaskId)!}
+                task={editingTask}
                 onTaskUpdated={handleTaskUpdated}
                 onCancel={() => setEditingTaskId(null)}
               />
-            )}
+            </div>
           </div>
-        </div>
-      )}
+        ) : null;
+      })()}
 
       {/* Add Task Form Modal */}
       {showAddForm && (

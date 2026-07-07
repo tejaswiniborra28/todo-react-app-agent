@@ -27,6 +27,7 @@ export const TaskProvider: React.FC<TaskProviderProps> = ({ children }) => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   // Load tasks from localStorage on mount
   useEffect(() => {
@@ -49,28 +50,33 @@ export const TaskProvider: React.FC<TaskProviderProps> = ({ children }) => {
       setError('Failed to load tasks');
     } finally {
       setLoading(false);
+      setIsInitialized(true);
     }
   }, []);
 
   // Persist tasks to localStorage whenever they change
   useEffect(() => {
-    if (!loading) {
+    if (isInitialized && !loading) {
       try {
         localStorage.setItem('tasks', JSON.stringify(tasks));
         setError(null);
       } catch (err) {
         console.error('Failed to save tasks to localStorage:', err);
-        setError('Failed to save tasks');
+        if (err instanceof DOMException && err.name === 'QuotaExceededError') {
+          setError('Storage full - please delete some tasks');
+        } else {
+          setError('Failed to save tasks');
+        }
       }
     }
-  }, [tasks, loading]);
+  }, [tasks, loading, isInitialized]);
 
   const addTask = (newTask: NewTask) => {
     try {
       const task: Task = {
-        id: Date.now().toString(),
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
         title: newTask.title,
-        description: newTask.description || '',
+        description: newTask.description || undefined,
         completed: false,
         createdAt: new Date(),
         updatedAt: new Date(),

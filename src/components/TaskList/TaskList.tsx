@@ -41,19 +41,6 @@ export const TaskList: React.FC<TaskListProps> = ({
 }) => {
   const listRef = useRef<HTMLUListElement>(null);
 
-  // Handle keyboard navigation (Tab key cycles through items)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Tab' && listRef.current) {
-        // Allow default Tab behavior for proper keyboard navigation
-        // Focus management is handled by browser
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
   // Render empty state when no tasks exist
   if (tasks.length === 0) {
     return <EmptyState onAddTaskClick={onAddTaskClick} />;

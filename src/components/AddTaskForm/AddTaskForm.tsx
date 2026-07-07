@@ -48,20 +48,26 @@ const AddTaskForm: React.FC<AddTaskFormProps> = ({ onTaskAdded, onCancel }) => {
     setTitle(value);
 
     // Clear error if user corrects it
-    if (errors.title && value.trim()) {
-      setErrors((prev) => ({ ...prev, title: undefined }));
-    }
-  }, [errors.title]);
+    setErrors((prev) => {
+      if (prev.title && value.trim()) {
+        return { ...prev, title: undefined };
+      }
+      return prev;
+    });
+  }, []);
 
   const handleDescriptionChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value.substring(0, 500); // Enforce max length
     setDescription(value);
 
     // Clear error if user corrects it
-    if (errors.description && value.length <= 500) {
-      setErrors((prev) => ({ ...prev, description: undefined }));
-    }
-  }, [errors.description]);
+    setErrors((prev) => {
+      if (prev.description && value.length <= 500) {
+        return { ...prev, description: undefined };
+      }
+      return prev;
+    });
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

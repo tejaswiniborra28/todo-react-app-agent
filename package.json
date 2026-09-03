@@ -13,8 +13,14 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-query-devtools": "^5.102.2",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "react-redux": "^9.3.0",
+    "react-virtualized": "^9.22.6",
+    "redux": "^5.0.1",
+    "redux-saga": "^1.5.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

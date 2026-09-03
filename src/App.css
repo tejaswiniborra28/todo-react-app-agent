@@ -4,7 +4,7 @@
   flex-direction: column;
   background: linear-gradient(135deg, #f5f7fa 0%, #f9f9f9 100%);
 }
-
+/* 
 .app-header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -206,4 +206,4 @@
   .modal h2 {
     font-size: 1.25rem;
   }
-}
+} */

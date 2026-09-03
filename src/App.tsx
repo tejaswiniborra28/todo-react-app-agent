@@ -5,7 +5,13 @@ import AddTaskForm from './components/AddTaskForm/AddTaskForm';
 import EditTaskForm from './components/EditTaskForm/EditTaskForm';
 import type { NewTask, UpdateTaskPayload } from './types/Task';
 import './App.css';
+import Filter from "./components/customhooks/Filter"
+import Todo from "./TodoApp/Todo";
+import TableComponent from "./components/Table/TableComponent";
 
+import QueryExample from './components/QueryPrep/QueryExample';
+import MutationExample from './components/QueryPrep/MutationExample';
+import InfiniteScroll from './components/QueryPrep/InfiniteScroll';
 /**
  * TaskContainer Component
  * Main container for task management features
@@ -135,11 +141,17 @@ function App() {
   return (
     <TaskProvider>
       <div className="app">
-        <header className="app-header">
-          <h1>📝 Todo Task Manager</h1>
-          <p>Organize your tasks and track your progress</p>
-        </header>
-        <TaskContainer />
+        {/* <header className="app-header">
+          {/* <h1>📝 Todo Task Manager</h1>
+          <p>Organize your tasks and track your progress</p> */}
+        {/* </header> */}
+                  {/* <QueryExample /> */}
+                  {/* <MutationExample /> */}
+                  {/* <InfiniteScroll /> */}
+                  {/* <Todo /> */}
+                  {/* <Filter /> */}
+<Todo />
+        {/* <TaskContainer /> */}
       </div>
     </TaskProvider>
   );

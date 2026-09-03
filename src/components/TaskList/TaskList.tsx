@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import type { Task } from '../../types/Task';
 import TaskItem from '../TaskItem/TaskItem';
 import EmptyState from '../EmptyState/EmptyState';
